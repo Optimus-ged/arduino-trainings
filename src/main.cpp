@@ -1,14 +1,30 @@
 #include <Arduino.h>
 
-int buttonPin = 8;
+int ledsList [] = {3,5,6,9,10,11};
 
 void setup(){
-  pinMode(buttonPin, INPUT);
-  Serial.begin(9600);
+  
 }
 
-void loop(){
-  int buttonValues = digitalRead(buttonPin);
-  Serial.println(buttonValues);
-  delay(200);
+void loop() {
+
+    for(int fadeValue = 0; fadeValue < 255; fadeValue += 5){
+      analogWrite(ledsList[0], fadeValue);
+      analogWrite(ledsList[1], fadeValue);
+      analogWrite(ledsList[2], fadeValue);
+      analogWrite(ledsList[3], fadeValue);
+      analogWrite(ledsList[4], fadeValue);
+      analogWrite(ledsList[5], fadeValue);
+      delay(30);
+    }
+
+    for(int fadeValue = 255; fadeValue > 0; fadeValue -= 5){
+      analogWrite(ledsList[0], fadeValue);
+      analogWrite(ledsList[1], fadeValue);
+      analogWrite(ledsList[2], fadeValue);
+      analogWrite(ledsList[3], fadeValue);
+      analogWrite(ledsList[4], fadeValue);
+      analogWrite(ledsList[5], fadeValue);
+      delay(30);
+    }
 }
