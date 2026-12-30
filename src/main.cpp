@@ -1,14 +1,21 @@
 #include <Arduino.h>
 
-int buttonPin = 8;
+int ledPin = 12;
+int buttonPin = 2;
 
 void setup(){
-  pinMode(buttonPin, INPUT);
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(ledPin, OUTPUT);
   Serial.begin(9600);
 }
 
 void loop(){
   int buttonValues = digitalRead(buttonPin);
   Serial.println(buttonValues);
-  delay(200);
+
+  if(buttonValues == LOW){
+    digitalWrite(ledPin, HIGH);
+  }else{
+    digitalWrite(ledPin, LOW);
+  }
 }
